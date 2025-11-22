@@ -1,0 +1,38 @@
+#include "lab10bstud.h"
+#include <gtest/gtest.h>
+#include <vector>
+using namespace nsStud;
+using namespace std;
+
+vector<Student> getTestStudents() {
+    return {
+        {1, "Lunga", I, CS, 5, 5, {5}},
+        {2, "Kuzma", II, PI, 5, 4, {3}},
+        {3, "Petrenko", III, CS, 4, 4, {4}},
+        {4, "Sidorov", IV, TN, 3, 5, {4}},
+        {5, "Ivanov", V, INF, 4, 3, {5}},
+        {6, "Smirnov", II, CS, 5, 5, {5}},
+        {7, "Kovalenko", III, ME, 3, 4, {3}}
+    };
+}
+
+TEST(StudentTest, CountProgrammingMarksTest) {
+    vector<Student> s = getTestStudents();
+    int c5 = 0, c4 = 0, c3 = 0;
+    countProgrammingMarks(s, c5, c4, c3);
+    EXPECT_EQ(c5, 2);
+    EXPECT_EQ(c4, 1);
+    EXPECT_EQ(c3, 0);
+}
+
+TEST(StudentTest, PercentPhysMath45Test) {
+    vector<Student> s = getTestStudents();
+    double percent = percentPhysMath45(s);
+    EXPECT_NEAR(percent, 57.14, 0.01);
+}
+
+int main(int argc, char **argv) {
+    ::testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+
